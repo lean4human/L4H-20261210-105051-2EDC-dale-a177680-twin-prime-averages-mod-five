@@ -24,6 +24,30 @@
           "value": "该猜想通过对公用参数 $n$ 的整除条件，刻画以 $6n$ 和 $12n$ 为中心的两对孪生素数同时出现时所受的限制。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1, EXAMPLE supplies the pairs (5,7) and (11,13), which meet the antecedent. The equality branch admits this value. Positivity excludes zero and keeps the two natural subtractions within ordinary nonnegative arithmetic.",
+        "correspondence": {
+          "conclusion": "The first term has value one. For each member the conclusion n = 1 ∨ 5 ∣ n preserves that exception and gives a necessary divisibility condition for every other member.",
+          "correspondence": "For each positive n the two midpoint requirements are equivalent to four Nat.Prime conditions. Since one is the smallest positive integer and the source confirms it is the first member, the Lean implication expresses the dated comment in full.",
+          "definitions": "The midpoint of two primes at distance two uniquely fixes the prime endpoints to one below and one above the midpoint. NAME gives centers 6n and 12n for the same n, yielding exactly the four specified integers.",
+          "hypotheses": "The README requires n positive and all four neighbors prime. Lean requires 1 ≤ n and Nat.Prime of 6 * n - 1, 6 * n + 1, 12 * n - 1 and 12 * n + 1, in that order.",
+          "reviewer": "site-review-f6SDTl7gorECP9GdXWugPfjLPDKFuG1zIKgb_ebsQJI",
+          "scope": "Juri-Stepan Gerasimov contributed A177680 in 2010. Harvey P. Dale posed its sole explicit conjecture in 2017. The fixed TrureTuring declaration gives a formal proof of the complete necessary condition. The converse and infinitude are outside the conjecture.",
+          "source_statement": "A177680 COMMENTS, frozen HTML line 200, states Dale’s conjecture that all terms but the first are multiples of five. NAME and EXAMPLE fix the sequence and its first value."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses its natural prime and divisibility predicates. NAME and the midpoint definition determine the primality conditions, and EXAMPLE identifies the first value.",
+        "domains": "The source ranges over positive integer sequence values. Lean ranges over the natural numbers and uses 1 ≤ n in the antecedent to select that domain.",
+        "evidence": {
+          "audit_sha256": "d285e45b158001bd84508f3e78c432dd39826612042d078fa882c51fdc8172a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "942b457ec4f18791f196e9510474413cf882318a64554d17efba62ce2fb6a937"
+        },
+        "nonvacuity": "EXAMPLE exhibits n = 1 and the next listed value is n = 5. The fixed module records IsMember examples at one and five on lines 18 and 19. The hypotheses are realized both at the first term and beyond it.",
+        "preparer": "site-publication-e968fac63c2f44e5eff6679d54c95e972951a57c",
+        "reviewer": "site-review-f6SDTl7gorECP9GdXWugPfjLPDKFuG1zIKgb_ebsQJI",
+        "source_sha256": "539b8878293d5e93f15488c91d773ecc48cd7fd996f12d8f2649383558359896",
+        "target_digest": "da877b23b4c7a49f9e26d6ad97362eb75c978f6465f38b22885396958c86eb66"
+      },
       "source": {
         "authors": [
           "Harvey P. Dale"
@@ -34,7 +58,7 @@
         "revision": "e968fac63c2f44e5eff6679d54c95e972951a57c",
         "sha256": "539b8878293d5e93f15488c91d773ecc48cd7fd996f12d8f2649383558359896"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "da877b23b4c7a49f9e26d6ad97362eb75c978f6465f38b22885396958c86eb66"
     }
   }

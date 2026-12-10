@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1, EXAMPLE supplies the pairs (5,7) and (11,13), which meet the antecedent. The equality branch admits this value. Positivity excludes zero and keeps the two natural subtractions within ordinary nonnegative arithmetic.",
+      "clause": "dale-a177680-full-implication",
+      "conclusion": "The first term has value one. For each member the conclusion n = 1 ∨ 5 ∣ n preserves that exception and gives a necessary divisibility condition for every other member.",
+      "definitions": "The midpoint of two primes at distance two uniquely fixes the prime endpoints to one below and one above the midpoint. NAME gives centers 6n and 12n for the same n, yielding exactly the four specified integers.",
+      "dependencies": "The frozen target imports Mathlib and uses its natural prime and divisibility predicates. NAME and the midpoint definition determine the primality conditions, and EXAMPLE identifies the first value.",
+      "hypotheses": "The README requires n positive and all four neighbors prime. Lean requires 1 ≤ n and Nat.Prime of 6 * n - 1, 6 * n + 1, 12 * n - 1 and 12 * n + 1, in that order.",
+      "nonvacuity": "EXAMPLE exhibits n = 1 and the next listed value is n = 5. The fixed module records IsMember examples at one and five on lines 18 and 19. The hypotheses are realized both at the first term and beyond it.",
+      "quantifiers": "“All terms” ranges over every sequence value. Lean quantifies n : ℕ and places 1 ≤ n in the antecedent. The n in Lean denotes a sequence value, while the n in the source formula a(n)=A066388(n)/6 is the sequence index.",
+      "scope_and_credit": "Juri-Stepan Gerasimov contributed A177680 in 2010. Harvey P. Dale posed its sole explicit conjecture in 2017. The fixed TrureTuring declaration gives a formal proof of the complete necessary condition. The converse and infinitude are outside the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "942b457ec4f18791f196e9510474413cf882318a64554d17efba62ce2fb6a937",
+  "repository": "lean4human/L4H-20261210-105051-2EDC-dale-a177680-twin-prime-averages-mod-five",
+  "reviewer_operation": "site-review-f6SDTl7gorECP9GdXWugPfjLPDKFuG1zIKgb_ebsQJI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed A177680 entry contains one explicit conjecture, Dale’s dated COMMENTS at line 200. NAME at line 131 fixes the two centers, and EXAMPLE at line 257 identifies the first value as one. The data, offset, A066388 rescaling, finite program and cross-references furnish context without adding proof obligations. The frozen manuscript and Target.lean capture the full implication over all qualifying values, including the first-value exception.",
+  "source_digest": "539b8878293d5e93f15488c91d773ecc48cd7fd996f12d8f2649383558359896",
+  "target_id": "proposition"
+}

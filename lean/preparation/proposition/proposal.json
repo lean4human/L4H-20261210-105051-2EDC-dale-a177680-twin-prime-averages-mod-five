@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "OEIS A177680 consists of the positive integers $n$ such that both $6n$ and $12n$ are averages of twin prime pairs. Its first term is $1$, corresponding to the pairs $(5,7)$ and $(11,13)$.\n\nProve Dale’s conjecture that every member after the first is a multiple of $5$. Equivalently, for every positive integer $n$ such that\n$$\n6n-1,\\quad 6n+1,\\quad 12n-1,\\quad 12n+1\n$$\nare all prime, prove that $n=1$ or $5\\mid n$.\n\n## Source or original work\n\nJuri-Stepan Gerasimov, OEIS A177680 (2010). Harvey P. Dale’s conjecture in COMMENTS, 26 September 2017.\n\n## Definitions and assumptions\n\nThe variable $n$ is a positive integer. All four integers $6n-1$, $6n+1$, $12n-1$ and $12n+1$ are prime.",
+      "id": "dale-a177680-full-implication",
+      "lean_fragment": "  ∀ n : ℕ,\n    (1 ≤ n ∧ Nat.Prime (6 * n - 1) ∧ Nat.Prime (6 * n + 1) ∧\n      Nat.Prime (12 * n - 1) ∧ Nat.Prime (12 * n + 1)) →\n    n = 1 ∨ 5 ∣ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e968fac63c2f44e5eff6679d54c95e972951a57c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target covers all positive sequence members, retains the first term explicitly, and states that five divides every other member.",
+      "credit": "Juri-Stepan Gerasimov contributed the sequence on 10 May 2010. Harvey P. Dale supplied the conjecture on 26 September 2017. Credit for the fixed formal proof belongs to TrureTuring.",
+      "motivation": "Dale’s conjecture gives an arithmetic restriction on the common parameter of two twin-prime pairs whose centers are six and twelve times that parameter.",
+      "statement": "OEIS A177680 consists of the positive integers $n$ such that both $6n$ and $12n$ are averages of twin prime pairs. Its first term is $1$, corresponding to the pairs $(5,7)$ and $(11,13)$.\n\nProve Dale’s conjecture that every member after the first is a multiple of $5$. Equivalently, for every positive integer $n$ such that\n$$\n6n-1,\\quad 6n+1,\\quad 12n-1,\\quad 12n+1\n$$\nare all prime, prove that $n=1$ or $5\\mid n$.",
+      "title": "Dale’s OEIS A177680 conjecture on twin-prime averages modulo five"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题覆盖所有满足四个素性条件的正整数，明确保留首项为一的例外，并要求其余各项都被五整除。",
+      "credit": "Juri-Stepan Gerasimov 于 2010 年 5 月 10 日录入此数列。Harvey P. Dale 于 2017 年 9 月 26 日提出猜想。固定的 TrureTuring 声明给出完整形式化证明。",
+      "motivation": "两对孪生素数分别以同一正整数的六倍和十二倍为中心。Dale 的猜想对这个参数提出了整除限制。",
+      "statement": "OEIS A177680 由这样的正整数 $n$ 按递增顺序组成，$6n$ 与 $12n$ 都是某对孪生素数的平均值。数列首项为 $1$，对应孪生素数对 $(5,7)$ 与 $(11,13)$。\n\n证明 Dale 的猜想，即除首项外，数列中的所有项都是 $5$ 的倍数。等价地，对任意正整数 $n$，若\n$$\n6n-1,\\quad 6n+1,\\quad 12n-1,\\quad 12n+1\n$$\n均为素数，则证明 $n=1$ 或 $5\\mid n$。",
+      "title": "Dale 的 OEIS A177680 孪生素数平均值模 5 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105051-2EDC-dale-a177680-twin-prime-averages-mod-five",
+  "review_scope": {
+    "boundary_cases": "At n = 1, EXAMPLE supplies the pairs (5,7) and (11,13), which meet the antecedent. The equality branch admits this value. Positivity excludes zero and keeps the two natural subtractions within ordinary nonnegative arithmetic.",
+    "correspondence": {
+      "conclusion": "The first term has value one. For each member the conclusion n = 1 ∨ 5 ∣ n preserves that exception and gives a necessary divisibility condition for every other member.",
+      "correspondence": "For each positive n the two midpoint requirements are equivalent to four Nat.Prime conditions. Since one is the smallest positive integer and the source confirms it is the first member, the Lean implication expresses the dated comment in full.",
+      "definitions": "The midpoint of two primes at distance two uniquely fixes the prime endpoints to one below and one above the midpoint. NAME gives centers 6n and 12n for the same n, yielding exactly the four specified integers.",
+      "hypotheses": "The README requires n positive and all four neighbors prime. Lean requires 1 ≤ n and Nat.Prime of 6 * n - 1, 6 * n + 1, 12 * n - 1 and 12 * n + 1, in that order.",
+      "reviewer": "site-review-f6SDTl7gorECP9GdXWugPfjLPDKFuG1zIKgb_ebsQJI",
+      "scope": "Juri-Stepan Gerasimov contributed A177680 in 2010. Harvey P. Dale posed its sole explicit conjecture in 2017. The fixed TrureTuring declaration gives a formal proof of the complete necessary condition. The converse and infinitude are outside the conjecture.",
+      "source_statement": "A177680 COMMENTS, frozen HTML line 200, states Dale’s conjecture that all terms but the first are multiples of five. NAME and EXAMPLE fix the sequence and its first value."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses its natural prime and divisibility predicates. NAME and the midpoint definition determine the primality conditions, and EXAMPLE identifies the first value.",
+    "domains": "The source ranges over positive integer sequence values. Lean ranges over the natural numbers and uses 1 ≤ n in the antecedent to select that domain.",
+    "nonvacuity": "EXAMPLE exhibits n = 1 and the next listed value is n = 5. The fixed module records IsMember examples at one and five on lines 18 and 19. The hypotheses are realized both at the first term and beyond it.",
+    "preparer": "site-publication-e968fac63c2f44e5eff6679d54c95e972951a57c",
+    "reviewer": "site-review-f6SDTl7gorECP9GdXWugPfjLPDKFuG1zIKgb_ebsQJI",
+    "source_sha256": "539b8878293d5e93f15488c91d773ecc48cd7fd996f12d8f2649383558359896",
+    "target_digest": "da877b23b4c7a49f9e26d6ad97362eb75c978f6465f38b22885396958c86eb66"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Harvey P. Dale"
+    ],
+    "locator": "OEIS A177680, COMMENTS (%C), Harvey P. Dale, 26 September 2017. The NAME (%N) defines the sequence and EXAMPLE confirms that its first term is 1.",
+    "path": "README.md",
+    "prior_credit": "Juri-Stepan Gerasimov contributed the sequence on 10 May 2010. Harvey P. Dale posed the conjecture on 26 September 2017. The fixed TrureTuring declaration D5.S3.Arith.Congruence.DaleTwinPrimeAverageMultipleOfFive.dale_a177680 proves the full implication for all positive integers satisfying the four primality conditions.",
+    "revision": "e968fac63c2f44e5eff6679d54c95e972951a57c",
+    "sha256": "539b8878293d5e93f15488c91d773ecc48cd7fd996f12d8f2649383558359896"
+  },
+  "source_digest": "539b8878293d5e93f15488c91d773ecc48cd7fd996f12d8f2649383558359896",
+  "sources": {
+    "README.md": {
+      "sha256": "539b8878293d5e93f15488c91d773ecc48cd7fd996f12d8f2649383558359896"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (1 ≤ n ∧ Nat.Prime (6 * n - 1) ∧ Nat.Prime (6 * n + 1) ∧\n      Nat.Prime (12 * n - 1) ∧ Nat.Prime (12 * n + 1)) →\n    n = 1 ∨ 5 ∣ n\n",
+    "state": "preparing",
+    "target_digest": "da877b23b4c7a49f9e26d6ad97362eb75c978f6465f38b22885396958c86eb66"
+  },
+  "target_id": "proposition"
+}
