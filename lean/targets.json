@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105051-2EDC-dale-a177680-twin-prime-averages-mod-five",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "OEIS A177680 consists of the positive integers $n$ such that both $6n$ and $12n$ are averages of twin prime pairs. Its first term is $1$, corresponding to the pairs $(5,7)$ and $(11,13)$.\n\nProve Dale’s conjecture that every member after the first is a multiple of $5$. Equivalently, for every positive integer $n$ such that\n$$\n6n-1,\\quad 6n+1,\\quad 12n-1,\\quad 12n+1\n$$\nare all prime, prove that $n=1$ or $5\\mid n$.",
+          "title": "Dale’s OEIS A177680 conjecture on twin-prime averages modulo five",
+          "value": "The result constrains the simultaneous occurrence of twin prime pairs centered at $6n$ and $12n$ by a divisibility condition on their common scaling parameter $n$."
+        },
+        "zh": {
+          "statement": "OEIS A177680 由这样的正整数 $n$ 按递增顺序组成，$6n$ 与 $12n$ 都是某对孪生素数的平均值。数列首项为 $1$，对应孪生素数对 $(5,7)$ 与 $(11,13)$。\n\n证明 Dale 的猜想，即除首项外，数列中的所有项都是 $5$ 的倍数。等价地，对任意正整数 $n$，若\n$$\n6n-1,\\quad 6n+1,\\quad 12n-1,\\quad 12n+1\n$$\n均为素数，则证明 $n=1$ 或 $5\\mid n$。",
+          "title": "Dale 的 OEIS A177680 孪生素数平均值模 5 猜想",
+          "value": "该猜想通过对公用参数 $n$ 的整除条件，刻画以 $6n$ 和 $12n$ 为中心的两对孪生素数同时出现时所受的限制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Harvey P. Dale"
+        ],
+        "locator": "OEIS A177680, COMMENTS (%C), Harvey P. Dale, 26 September 2017. The NAME (%N) defines the sequence and EXAMPLE confirms that its first term is 1.",
+        "path": "README.md",
+        "prior_credit": "Juri-Stepan Gerasimov contributed the sequence on 10 May 2010. Harvey P. Dale posed the conjecture on 26 September 2017. The fixed TrureTuring declaration D5.S3.Arith.Congruence.DaleTwinPrimeAverageMultipleOfFive.dale_a177680 proves the full implication for all positive integers satisfying the four primality conditions.",
+        "revision": "e968fac63c2f44e5eff6679d54c95e972951a57c",
+        "sha256": "539b8878293d5e93f15488c91d773ecc48cd7fd996f12d8f2649383558359896"
+      },
+      "state": "preparing",
+      "target_digest": "da877b23b4c7a49f9e26d6ad97362eb75c978f6465f38b22885396958c86eb66"
+    }
+  }
 }
